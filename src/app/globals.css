@@ -1,0 +1,383 @@
+/* Google Fonts - Inter + DM Sans */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   DESIGN SYSTEM: TERRAQUEA - CONSULTORIA AMBIENTAL
+   Headings: DM Sans | Body: Inter
+   Estilo: Liquid Glass + Professional
+   ============================================ */
+
+:root {
+  /* Primary - Deep teal (puente azul-verde) */
+  --color-primary: #0C4A6E;
+  --color-primary-50: #F0F9FF;
+  --color-primary-100: #E0F2FE;
+  --color-primary-200: #BAE6FD;
+  --color-primary-300: #7DD3FC;
+  --color-primary-400: #38BDF8;
+  --color-primary-500: #0C4A6E;
+  --color-primary-600: #0A3F5E;
+  --color-primary-700: #08344E;
+  --color-primary-800: #06293E;
+  --color-primary-900: #041E2E;
+
+  /* Secondary - Forest green */
+  --color-secondary: #166534;
+  --color-secondary-50: #F0FDF4;
+  --color-secondary-100: #DCFCE7;
+  --color-secondary-200: #BBF7D0;
+  --color-secondary-300: #86EFAC;
+  --color-secondary-400: #4ADE80;
+  --color-secondary-500: #166534;
+  --color-secondary-600: #12562C;
+  --color-secondary-700: #0E4724;
+  --color-secondary-800: #0A381C;
+  --color-secondary-900: #062914;
+
+  /* Accent - Sky blue (CTAs, links) */
+  --color-accent: #0284C7;
+  --color-accent-50: #F0F9FF;
+  --color-accent-100: #E0F2FE;
+  --color-accent-200: #BAE6FD;
+  --color-accent-300: #7DD3FC;
+  --color-accent-400: #38BDF8;
+  --color-accent-500: #0284C7;
+  --color-accent-600: #0270A8;
+  --color-accent-700: #025C89;
+
+  /* Warm - Amber */
+  --color-warm: #D97706;
+  --color-warm-50: #FFFBEB;
+  --color-warm-100: #FEF3C7;
+
+  /* Estados */
+  --color-success: #10B981;
+  --color-success-light: #D1FAE5;
+  --color-warning: #F59E0B;
+  --color-warning-light: #FEF3C7;
+  --color-error: #EF4444;
+  --color-error-light: #FEE2E2;
+  --color-info: #3B82F6;
+  --color-info-light: #DBEAFE;
+
+  /* Estados de citas */
+  --color-pending: #F59E0B;
+  --color-confirmed: #2563EB;
+  --color-completed: #10B981;
+  --color-paid: #8B5CF6;
+  --color-cancelled: #EF4444;
+
+  /* Superficies */
+  --color-background: #FAFBFC;
+  --color-surface: #FFFFFF;
+  --color-surface-elevated: #FFFFFF;
+  --color-foreground: #1A1A2E;
+  --color-foreground-secondary: #64748B;
+  --color-foreground-muted: #94A3B8;
+  --color-border: #E2E8F0;
+  --color-border-light: #F1F5F9;
+
+  /* Sombras */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+html {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  line-height: 1.6;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--color-accent-500);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: #0C4A6E;
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Tipografia para headings */
+h1, h2, h3, h4, h5, h6, .heading {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+@layer base {
+  /* Estados de citas - clases base */
+  .status-pending { color: var(--color-pending); }
+  .status-confirmed { color: var(--color-confirmed); }
+  .status-completed { color: var(--color-completed); }
+  .status-paid { color: #8B5CF6; }
+  .status-cancelled { color: var(--color-cancelled); }
+}
+
+@layer components {
+  /* ============================================
+     LIQUID GLASS SYSTEM (macOS 26 inspired)
+     ============================================ */
+
+  /* Card con efecto glass */
+  .card-glass {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    border-radius: 20px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card-glass:hover {
+    box-shadow: 0 12px 40px rgba(31, 38, 135, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    transform: translateY(-2px);
+  }
+
+  /* Navbar glass */
+  .navbar-glass {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 24px rgba(31, 38, 135, 0.08);
+  }
+
+  .navbar-glass-scrolled {
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 4px 24px rgba(31, 38, 135, 0.12);
+  }
+
+  /* Card elevada */
+  .card-elevated {
+    background: var(--color-surface);
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--color-border-light);
+  }
+
+  /* Badge de estado de cita */
+  .badge-pending {
+    background-color: var(--color-warning-light);
+    color: #B45309;
+  }
+  .badge-confirmed {
+    background-color: var(--color-info-light);
+    color: #1D4ED8;
+  }
+  .badge-completed {
+    background-color: var(--color-success-light);
+    color: #047857;
+  }
+  .badge-paid {
+    background-color: #EDE9FE;
+    color: #6D28D9;
+  }
+  .badge-cancelled {
+    background-color: var(--color-error-light);
+    color: #B91C1C;
+  }
+
+  /* Sidebar navigation item */
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+  .nav-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .nav-item.active {
+    background: rgba(255, 255, 255, 0.15);
+    border-left: 3px solid var(--color-secondary);
+  }
+
+  /* Stat card */
+  .stat-card {
+    background: var(--color-surface);
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid var(--color-border-light);
+    transition: all 0.2s ease;
+  }
+  .stat-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  /* Calendar event card */
+  .calendar-event {
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .calendar-event:hover {
+    transform: scale(1.02);
+  }
+  .calendar-event.pending {
+    background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+    border-left: 3px solid var(--color-pending);
+  }
+  .calendar-event.confirmed {
+    background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%);
+    border-left: 3px solid var(--color-confirmed);
+  }
+  .calendar-event.completed {
+    background: linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%);
+    border-left: 3px solid var(--color-completed);
+  }
+  .calendar-event.paid {
+    background: linear-gradient(135deg, #EDE9FE 0%, #DDD6FE 100%);
+    border-left: 3px solid #8B5CF6;
+  }
+  .calendar-event.cancelled {
+    background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%);
+    border-left: 3px solid var(--color-cancelled);
+    opacity: 0.7;
+  }
+}
+
+@layer utilities {
+  /* Liquid Glass variants */
+  .glass {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+
+  .glass-clear {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .glass-tinted {
+    background: rgba(12, 74, 110, 0.08);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(12, 74, 110, 0.15);
+  }
+
+  .glass-dark {
+    background: rgba(12, 74, 110, 0.95);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Accent decorators */
+  .nature-accent {
+    position: relative;
+  }
+
+  .nature-accent::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, #0C4A6E 0%, #166534 100%);
+    border-radius: 2px;
+  }
+
+  .gradient-nature {
+    background: linear-gradient(135deg, #0C4A6E 0%, #166534 100%);
+  }
+
+  .gradient-primary {
+    background: linear-gradient(135deg, #0C4A6E 0%, #134E6B 100%);
+  }
+
+  .text-gradient-nature {
+    background: linear-gradient(135deg, #0C4A6E 0%, #0284C7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Animaciones */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+  .animate-scale-in {
+    animation: scaleIn 0.2s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* Utilidades de layout */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Mobile menu slide-in animation */
+  .animate-slide-in-right {
+    animation: slideInRight 0.3s ease-out;
+  }
+  @keyframes slideInRight {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+}
